@@ -1,5 +1,5 @@
 # code-con
-> A Docker container image for [MS Visual Studio Code](https://code.visualstudio.com/) [VSCodium](https://vscodium.com/) and [CDR code-server](https://github.com/coder/code-server).
+> A Docker container image for [MS Visual Studio Code](https://code.visualstudio.com/), [VSCodium](https://vscodium.com/) and [CDR code-server](https://github.com/coder/code-server).
 
 ## Motivation
 
