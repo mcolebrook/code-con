@@ -1,12 +1,15 @@
 # code-con
-> A Docker container image for [MS Visual Studio Code](https://code.visualstudio.com/) and [CDR code-server](https://github.com/coder/code-server).
+> A Docker container image for [MS Visual Studio Code](https://code.visualstudio.com/) [VSCodium](https://vscodium.com/) and [CDR code-server](https://github.com/coder/code-server).
 
 ## Motivation
 
-|     App     |           Pros           |                                           Cons                                                                             |
-|:-----------:|:------------------------:|:--------------------------------------------------------------------------------------------------------------------------:|
-|   VS Code   | Full IDE with extensions |                                       Desktop app                                                                          |
-| code-server |          Web app         | Installing MS extensions violates Term-of-Use ([ToU](https://marketplace.visualstudio.com/items/ms-vscode.cpptools/license)) |
+| App         | Pros                                          | Cons                                                              |
+|:-----------:|:---------------------------------------------:|:-----------------------------------------------------------------:|
+| VS Code     | Full IDE with extensions                      | Desktop app, telemetry                                            |
+| VSCodium    | Open-source version of VS Code (no telemetry) | Desktop app, installing MS extensions violates Term-of-Use (ToU*) |
+| code-server | Web app                                       | Installing MS extensions violates Term-of-Use (ToU*)              |
+
+[ToU*](https://marketplace.visualstudio.com/items/ms-vscode.cpptools/license)
 
 ## Uses
 
@@ -29,14 +32,15 @@
 
 ## Software and versions
 
-As of April 2022, the image comes with the following software installed:
+As of December 2025, the image comes with the following software installed:
 
-| Software apps or packages                                  | Version                                                                         |
-|:----------------------------------------------------------:|:--------------------------------------------------------------------------------|
-| VS Code                                                    |        [1.66](https://github.com/microsoft/vscode/releases/tag/1.66.0)          |
-| code-server                                                |       [4.2.0](https://github.com/coder/code-server/releases/tag/v4.2.0)         |
-| `build-essential` (`gcc`, `g++`, `make`)                   |                                   12.4                                          |
-| C/C++ IntelliSense, debugging, and code browsing extension | [1.9.7](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
+| Software apps or packages                                  | Version                                                                          |
+|:----------------------------------------------------------:|:---------------------------------------------------------------------------------|
+| VS Code                                                    |  [1.107.0](https://github.com/microsoft/vscode/releases/tag/1.107.0)             |
+| VSCodium                                                   |  [1.106.37943](https://github.com/VSCodium/vscodium/releases)                    |
+| code-server                                                |  [4.106.3](https://github.com/coder/code-server/releases/tag/v4.106.3)           |
+| `build-essential` (`gcc`, `g++`, `make`)                   |  12.10                                                                           |
+| C/C++ IntelliSense, debugging, and code browsing extension | [1.30.0](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
 
 ## Install & build up
 
@@ -48,7 +52,7 @@ cd code-con
 docker build -t code-con .
 ```
 
-Or just invoke image `mcolebrook/code-con` from [Docker Hub](https://hub.docker.com/repository/docker/mcolebrook/code-con) in the following section.
+Or just invoke image `mcolebrook/code-con:v2` from [Docker Hub](https://hub.docker.com/repository/docker/mcolebrook/code-con) in the following section.
 
 ## Starting up the image
 
@@ -63,7 +67,7 @@ docker run --rm -it --name code-con --hostname linux \
 --mount type=bind,source=/c/temp/code-con/settings/vscode-settings.json,target=/home/user/.config/Code/User/settings.json \
 --mount type=bind,source=/c/temp/code-con/settings/code-server-settings.json,target=/home/user/.local/share/code-server/User/settings.json \
 -v /c/temp/code-con/src:/home/user/src \
-mcolebrook/code-con
+mcolebrook/code-con:v2
 ```
 
 
@@ -99,6 +103,18 @@ If you want to start editing inside the default folder location (`src`) just typ
 vscode.sh .
 ```
 
+## Running VSCodium
+
+```
+vscodium.sh
+```
+
+If you want to start editing inside the default folder location (`src`) just type:
+
+```
+vscodium.sh .
+```
+
 ## Running CDR code-server
 
 ```
@@ -128,10 +144,10 @@ code-server.sh .
 ## Cite as
 
 ```
-@software{Colebrook_code-con_2021,
-title = {{code-con: a Docker image of VS Code and CDR code-server}},
+@software{Colebrook_code-con_2025,
+title = {{code-con: a Docker image of VS Code, VSCodium and CDR code-server}},
 author = {Colebrook, Marcos},
-year = {2021}
+year = {2025}
 url = {https://github.com/mcolebrook/code-con}
 }
 ```
