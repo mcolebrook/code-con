@@ -34,13 +34,18 @@
 
 As of December 2025, the image comes with the following software installed:
 
-| Software apps or packages                                  | Version                                                                          |
-|:----------------------------------------------------------:|:---------------------------------------------------------------------------------|
-| VS Code                                                    |  [1.107.0](https://github.com/microsoft/vscode/releases/tag/1.107.0)             |
-| VSCodium                                                   |  [1.106.37943](https://github.com/VSCodium/vscodium/releases)                    |
-| code-server                                                |  [4.106.3](https://github.com/coder/code-server/releases/tag/v4.106.3)           |
-| `build-essential` (`gcc`, `g++`, `make`)                   |  12.10                                                                           |
-| C/C++ IntelliSense, debugging, and code browsing extension | [1.30.0](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) |
+| Software apps or packages                                    | Version                                                                                        |
+|:------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------|
+| VS Code                                                      | [1.107.0](https://github.com/microsoft/vscode/releases/tag/1.107.0)                            |
+| VSCodium                                                     | [1.106.37943](https://github.com/VSCodium/vscodium/releases)                                   |
+| code-server                                                  | [4.106.3](https://github.com/coder/code-server/releases/tag/v4.106.3)                          |
+| C/C++ (IntelliSense, debugging, and code browsing extension) | [1.30.0](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)               |
+| C/C++ Extension Pack                                         | [1.3.1](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack) |
+| C/C++ Themes                                                 | [2.0.0](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-themes) |
+| CMake Tools                                                  | [1.21.36](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) |
+| C/C++ Debugger extension using MIEngine                      | [0.1.0](https://open-vsx.org/vscode/item?itemName=KylinIdeTeam.cppdebug)                       |
+| `build-essential` (`gcc`, `g++`, `make`)                     | [12.10ubuntu1](https://packages.ubuntu.com/noble/devel/build-essential)                        |
+
 
 ## Install & build up
 
@@ -52,7 +57,7 @@ cd code-con
 docker build -t code-con .
 ```
 
-Or just invoke image `mcolebrook/code-con:v2` from [Docker Hub](https://hub.docker.com/repository/docker/mcolebrook/code-con) in the following section.
+Or just invoke image `mcolebrook/code-con` from [Docker Hub](https://hub.docker.com/repository/docker/mcolebrook/code-con) in the following section.
 
 ## Starting up the image
 
@@ -67,7 +72,7 @@ docker run --rm -it --name code-con --hostname linux \
 --mount type=bind,source=/c/temp/code-con/settings/vscode-settings.json,target=/home/user/.config/Code/User/settings.json \
 --mount type=bind,source=/c/temp/code-con/settings/code-server-settings.json,target=/home/user/.local/share/code-server/User/settings.json \
 -v /c/temp/code-con/src:/home/user/src \
-mcolebrook/code-con:v2
+mcolebrook/code-con
 ```
 
 
@@ -76,7 +81,7 @@ mcolebrook/code-con:v2
 > Note: we consider that you cloned the project in `\tmp`. If not, please change directory accordingly.
 
 ```
-xhost +
+export DISPLAY=0.0 ; xhost +
 ```
 
 ```
@@ -141,6 +146,11 @@ code-server.sh .
 
 ![VS Code running in Mac](_figures/code-server_running_mac.png)
 
+- VSCodium running `helloworld` in Mac
+
+![VSCodium debuggig in Mac](_figures/vscodium_running_mac.png)
+
+
 ## Cite as
 
 ```
@@ -156,7 +166,7 @@ url = {https://github.com/mcolebrook/code-con}
 This work has been developed within project UDIGEN, grant RTC-2017-6471-1 funded by MCIN/AEI/10.13039/501100011033 and by “ERDF A way of making Europe”.
 ![MCIN/AEI/ERDF](_figures/MCIN_AEI.jpg)
 
-This project has been developed thanks to previous work done by: [Binal Patel (@caesarnine)](https://github.com/caesarnine/data-science-docker-vscode-template), [Jess Frazelle (@jessfraz)](https://github.com/jessfraz/dockerfiles/tree/master/vscode), [Christopher Miles (cmiles74)](https://github.com/cmiles74/docker-vscode), [Coder](https://github.com/coder/code-server), [Microsoft](https://github.com/microsoft/vscode-linux-build-agent).
+This project has been developed thanks to previous work done by: [Binal Patel (@caesarnine)](https://github.com/caesarnine/data-science-docker-vscode-template), [Jess Frazelle (@jessfraz)](https://github.com/jessfraz/dockerfiles/tree/master/vscode), [Christopher Miles (cmiles74)](https://github.com/cmiles74/docker-vscode), [Coder](https://github.com/coder/code-server), [Microsoft](https://github.com/microsoft/vscode-linux-build-agent), [Pavlo Rudy (@paulcarroty)](https://gitlab.com/paulcarroty/)
 
 ## References
 [1] Mamykin K, [How to run dockerized X Windows apps on macOS](http://mamykin.com/posts/running-x-apps-on-mac-with-docker/).

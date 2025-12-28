@@ -127,8 +127,8 @@ ENV PATH=$PATH:$HOME/scripts
 COPY --chown=user:user scripts/*.sh scripts/
 
 ENV DONT_PROMPT_WSL_INSTALL=1
-RUN code --extensions-dir .config/Code/extensions --install-extension ms-vscode.cpptools && \
-    #code -y --extensions-dir .config/Code/extensions --install-extension ms-vscode.cpptools && \
+RUN code --extensions-dir .config/vscode/extensions --install-extension ms-vscode.cpptools --install-extension ms-vscode.cpptools-extension-pack && \
+    codium --extensions-dir .config/vscodium/extensions --install-extension kylinideteam.cppdebug && \
     mkdir -p .config/code-server .local/share/code-server/User && \
     chmod a+x scripts/*.sh && \
     sh -c 'echo "eval \`dbus-launch --auto-syntax\`" >> /home/${USERNAME}/.bashrc'
