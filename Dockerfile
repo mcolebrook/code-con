@@ -35,6 +35,7 @@ RUN apt update && \
         dbus \
         dbus-x11 \
         gdb \
+        git \
         gnome-keyring \
         iproute2 \
         # libasound2 \
@@ -105,14 +106,19 @@ RUN wget -qO - https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/p
 #    && echo -e 'Types: deb\nURIs: https://download.vscodium.com/debs\nSuites: vscodium\nComponents: main\nArchitectures: amd64 arm64\nSigned-by: /usr/share/keyrings/vscodium-archive-keyring.gpg' | tee /etc/apt/sources.list.d/vscodium.sources \
 
 # code-server
-RUN wget -q "https://github.com/cdr/code-server/releases/download/v${CODE_SERVER_VER}/code-server_${CODE_SERVER_VER}_amd64.deb"  && \
-    apt install "./code-server_${CODE_SERVER_VER}_amd64.deb" && \
-    rm "code-server_${CODE_SERVER_VER}_amd64.deb"
+RUN ARCH="$(dpkg --print-architecture)" && \
+    wget -q "https://github.com/coder/code-server/releases/download/v${CODE_SERVER_VER}/code-server_${CODE_SERVER_VER}_${ARCH}.deb" && \
+    apt install -y "./code-server_${CODE_SERVER_VER}_${ARCH}.deb" && \
+    rm "code-server_${CODE_SERVER_VER}_${ARCH}.deb"
+#RUN wget -q "https://github.com/cdr/code-server/releases/download/v${CODE_SERVER_VER}/code-server_${CODE_SERVER_VER}_amd64.deb"  && \
+#rm "code-server_${CODE_SERVER_VER}_amd64.deb"
+#    apt install "./code-server_${CODE_SERVER_VER}_amd64.deb" && \
     
 COPY init-dbus.sh /usr/local/share/
 
 RUN mkdir -p /var/run/dbus && \
-	chmod +x /usr/local/share/init-dbus.sh
+    chmod 755 /usr/local/share/init-dbus.sh
+#	chmod +x /usr/local/share/init-dbus.sh
 
 RUN groupadd --gid $GID $USERNAME && \
     useradd --uid $UID --gid $GID --groups root,staff --create-home --shell /bin/bash --comment 'code user' $USERNAME && \
